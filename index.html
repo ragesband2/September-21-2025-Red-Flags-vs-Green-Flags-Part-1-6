@@ -1,0 +1,364 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flags vs Green Flags</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .flag-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .flag-item:hover {
+            transform: scale(1.02);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: colorShift 2s infinite alternate;
+        }
+        
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            100% { filter: hue-rotate(360deg) saturate(1.5); }
+        }
+        
+        .part-title {
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const App = () => {
+            // Data for all parts
+            const partsData = [
+                {
+                    title: "RED FLAGS VS GREEN FLAGS PART 1",
+                    redFlags: [
+                        "Bipolar",
+                        "Bisexual",
+                        "Lesbian",
+                        "Tomboy",
+                        "Ayaw hindi gusto/ binusted",
+                        "Hindi tanggap sorry",
+                        "Ayaw may iba",
+                        "Move on, hindi nyako mahal",
+                        "Hindi tinulungan",
+                        "Hindi ako mahal",
+                        "Hindi akin",
+                        "Walang commitment",
+                        "Premature",
+                        "3 Month Rule, maling tao",
+                        "Rebound kalimot ako",
+                        "Sila na ng ex ko",
+                        "Ninakaw ako ni ex, adultery!",
+                        "Hindi loyal may iba na"
+                    ],
+                    greenFlags: [
+                        "Hindi bipolar",
+                        "Hindi bisexual",
+                        "Hindi lesbian",
+                        "Hindi tomboy",
+                        "Gusto ako/ sya nanligaw sakin",
+                        "Tanggap sorry",
+                        "Gusto walang rebound or ex nbsb or No Boyfriend Since Birth",
+                        "Hindi makamove on, mahal ayoko na e",
+                        "Tinulungan",
+                        "Mahal nyako",
+                        "Ang akin, akin",
+                        "Humanap ng ibang tamang commitment",
+                        "Friendzones - Relationship",
+                        "1 Year Rule, tamang tao",
+                        "Walang iba hindi nyako rebound or kalimot",
+                        "Ako lang wala syang iba",
+                        "Nagnakaw ako ng kabila, concubinage",
+                        "Loyal sya sa akin, ako lang daw mahal nya wala ng iba pa."
+                    ]
+                },
+                {
+                    title: "RED FLAGS VS GREEN FLAGS PART 2",
+                    redFlags: [
+                        "Monogamy - 1st ex",
+                        "Bigamy - 2nd ex",
+                        "Hindi nakamove on",
+                        "Pinikot kasi may boyfriend na",
+                        "Buntis sila ng ex ko",
+                        "Bumalik si ex",
+                        "Ginawa akong tanga",
+                        "Pinaiyak ko raw",
+                        "Kasalanan ko raw",
+                        "Nangabit kasi selosa",
+                        "Galit",
+                        "Madali masira ang trust",
+                        "Hindi sya ready pero may iba na",
+                        "Self love hindi ka nya mahal",
+                        "Hanggang friendzones nalang sya",
+                        "Hindi nyako mahal, ayaw at gusto tapusin dahil sya nakipagbreak hindi ako!"
+                    ],
+                    greenFlags: [
+                        "Polygamy - 1-100 legit",
+                        "Basta lahat nagstay",
+                        "Move on kapag hindi tumagal may iba nayan",
+                        "Matuto maging kabit kay third wheel rebound",
+                        "Hindi ko na mahal si ex misis",
+                        "Kinalimutan ko nayan hindi ko na babalikan si ex",
+                        "Diretso impyerno buhay ni ex",
+                        "Galit kasi past ex palitan nayan ng rebound",
+                        "Kasalanan ni ex sya nagtapos kaya bitawan nayan kaagad",
+                        "Maghanap ka ng iba selosa ka pala e",
+                        "Hindi kita papatawarin sa mga kasalanan mo sa akin noon at ngayon gagawin kitang tanga habambuhay bahala ka sa buhay mo ex wag mo na ako mahalin at mahalin mo nalang yung sarili mo",
+                        "Burahin ang trust ni ex",
+                        "Palitan kung hindi ready ipikot si ex",
+                        "Self love mo mukha mo hindi kita mahal",
+                        "Walang forever sa friendzones may third party nayan"
+                    ]
+                },
+                {
+                    title: "KWENTONG MAG-EX AFTER 10 YEARS",
+                    redFlags: [],
+                    greenFlags: []
+                },
+                {
+                    title: "RED FLAGS VS GREEN FLAGS PART 3",
+                    redFlags: [
+                        "Hindi kita mahal monogamy",
+                        "Bigamy = Hindi kita mahal katangahan",
+                        "Sirain ang trust nya",
+                        "Gawing tanga ang 1 is to 1.",
+                        "Ex vs bago may third party na ex ko hayop ka.",
+                        "7 years itch of marriage nauwi sa wala wag balikan ang ex mono at ex biga.",
+                        "Selos kamo hanap agad iba.",
+                        "Iwan si ex hanap agad iba",
+                        "divorce sa monogamy.",
+                        "annulment papers sa bigamy.",
+                        "pinagkalat may third party nayan.",
+                        "binusted ka busted na kita.",
+                        "egg cell naging ex cell nina third party.",
+                        "mangalunya ka choice mo yun DNA tayo kung ex tatay ako copy paste hindi na kita mahal.",
+                        "ayaw ko na ng kasal gusto ko void marriage kung hindi ka faithful ex kinasal kay third party move on ka na.",
+                        "mas tanga si ex monogamy at ex bigamy hindi makamove on"
+                    ],
+                    greenFlags: [
+                        "Mahal ko sila huwag ka stick sa 1 is to 1 maiwan ang isa marami masaya.",
+                        "Kalokohan lahatin mo na kung mahal nila ako samahan mo sila kasi hindi sila tanga. kung may tanga sila yung nang-iwan yung mga bago walang kasalanan",
+                        "Maraming trust sa kabila kasi lahat loyal at imbitado sila sa party kapag sila nagshare ako rin pantay share feelings ko sa kanila.",
+                        "Walang kompetisyon at walang selosan lahat imbitado sa third party.",
+                        "Matuto mangalahati sa bago para kapag natauhan si ex ang gusto ni third party iwan si ex marami pang bagong darating.",
+                        "Bagong taon bagong ex sa loob ng 10 years 3,650 na mga karelasyon ko kasama na 90 jowas in 3 month rule pati si polygamy, third party, third wheel, rebound, concubinage.",
+                        "Kapag sya nakipagbreak makikipagbalikan ako sa polygamy doon masaya kasi marami sa 1 is to 1 iwan si ex focus sa mga bago.",
+                        "Mahalin silang lahat polygamy rebound edi ok para wasakin feelings nina ex sa trash can",
+                        "Kung adultery sina ex monogamy, ex bigamy open relationship tayo para sa close relationship utak problema polygamy na tayo masaya kasi past ex marami pa naman dyan e",
+                        "Anong mahal kita kasi hindi makamove on mahal ko sila kaya huwag kang duwag.",
+                        "Hindi pinagkalat basta walang kasal lahat imbitado sa loob ng party.",
+                        "busted and isa lang focus na tayo sa lahat polygamy era panalo.",
+                        "kapag yung A first love hindi nagwork hanggang sa z na huling pag-ibig lahatin mo na lahat ng mga baraha marami masaya kung yung iba nagbago at hindi ka mahal diretso impiyerno yung mga nang-iwan sa ere.",
+                        "Kung gusto mo makipagkaibigan sa ibang mga babae jowain mo na silang lahat para kapag may third party sumulpot sa mga ex natin atlis sila naging first love mo sila lang wala ng iba. Kasi kung hindi mo sila minahal at taken sa iba kasalanan mo nayun. anong 1 is to 1 mag-1 is to many ka nalang.",
+                        "Kasi kapag pinakasal mo pa ex mo na may third party hindi para sayo ang 1 is to 1 sa maraming karelasyon ka nalang ang mahalaga yung trust hindi rejection.",
+                        "Hindi kita mahal impiyerno kasi mahal ko sila mapapatawad ko sila kasi langit yung pagmamahal nila sakin lahat ng yan hindi sa piling ng iba."
+                    ]
+                },
+                {
+                    title: "RED FLAGS VS GREEN FLAGS PART 4",
+                    redFlags: [
+                        "Monogamy",
+                        "Bigamy",
+                        "1 is to 1 Trust = Rejection",
+                        "Ayaw sa isa lang wala ng iba",
+                        "Marriage nauwi sa divorce",
+                        "Annulment for bigamy",
+                        "Adultery",
+                        "Ex girlfriend",
+                        "Hindi kita mahal isa lang",
+                        "Mahal kita tanga may third party nayan",
+                        "Ex kinasal kay third party",
+                        "Close relationship",
+                        "Hindi makamove on sa isa lang",
+                        "Nakipagbreak, iniwan may third party nayan",
+                        "Sayang buhay kung ikot isa lang",
+                        "1-1 Wag mo bigay lahat wasak ka hindi mo alam kung kelan tatagal ang relasyon sa isang ikot lang"
+                    ],
+                    greenFlags: [
+                        "Polygamy",
+                        "Non-monogamy",
+                        "1 is to many buo ang trust sa lahat kapag may naiwan may natitira",
+                        "Hindi aayaw sila ay akin wala ng ibang hahati kundi akin lahat ang pagmamahal ko sa kanila",
+                        "Itigil ang kalokohan ng kasal lahat imbitado sa party",
+                        "Kapag naulit ang hiwalayan mangangaliwa ako sa ayaw at gusto nila may iba pa naman dyan",
+                        "Concubinage",
+                        "Maraming chiks kaya maraming mga karelasyon kasi maraming cards, slots punta ka sa casino pick ko royal characters sila nayun",
+                        "Hindi sapat ang isa lang gusto ko malawakang dami tirahin natin utak para kapag compatible saka lang mag-aaminan ng totoong nararamdaman",
+                        "Wag na balikan ang nakaraan kung sya nagtapos hanap nalang ako ng marami may mas better sa sila kaysa sa isa lang",
+                        "Away pala edi mahal ko sila kung sira trust hirap ibalik lokohan tayo lahat imbitado may consent walang pandaraya",
+                        "Open relationship",
+                        "Nakamove on hindi kita mahal sa isa gusto ko marami para akin wala silang third party",
+                        "Ang gusto nina third party, third wheel, rebound, concubinage at polygamy iwan sina ex focus sa bago",
+                        "Marami ka dapat iikutin kasi kapag umikot ka sa isa katangahan uulitin nya lang yun hindi makamove on",
+                        "50/50 nalang kapag sya nakipagbreak at sya babalik wag na balikan mahal ko sila kaya yung 1 is to 1 iwan nayan pangit yun e."
+                    ]
+                },
+                {
+                    title: "RED FLAGS VS GREEN FLAGS PART 5",
+                    redFlags: [
+                        "Ex",
+                        "Monogamy",
+                        "Bigamy",
+                        "Di makamove on kahit ako nakamove on na",
+                        "Wag na balikan ang nakaraan",
+                        "Die is cast tapos nayun si ex may third party na",
+                        "Si ex kasal sa iba",
+                        "Ayoko na sa 1 is to 1 si ex hindi loyal iwan si ex focus ako sa bago",
+                        "Adultery",
+                        "Ilang beses ako mangangabit lahat single safe sa party basta wala silang adultery boyfriends sa kabila",
+                        "Puso 100% wasak dapat may iba nayan",
+                        "Ipatupad sa Pilipinas Republic Act Artic 69.69 Muslim People to marry multiple spouses na lahat ay single safe",
+                        "Kapag ayaw nya na damihin ko mga jowa ko si ex dadami nya kung hindi nyako papalitan ng mabilisan",
+                        "Hindi loyal sa isa gusto paramihin ang mga ex na gagawing tanga sina ex",
+                        "Wag moko iwan patayin si ex sa utak nya iwan si ex damihin natin mga jowa natin matira matibay",
+                        "Selosa ka pala e edi ayawan na mahal ko sila pero si ex na may third party mamatay ka na copy paste hindi natin mahal ang isat-isa magmove on ka na may iba pa naman dyan kung ayaw mo maghanap hindi na kita mahal",
+                        "Kung hindi nila ako mahal bahala sila basta kapag lahat ng ex may sabit at single hindi safe wasakin natin puso nina ex nagsisi ako minahal kita nung una ayoko na damihin ko nalang mga jowa ko.",
+                        "Kung ayaw mo mangabit at mangalunya hindi nga kita mahal kung dati tayo na ngayon mahal ko sila iwan kita ex hanap ako iba pagsisihin mo itong break natin break na tayo walang forever sayo."
+                    ],
+                    greenFlags: [
+                        "Third Party.",
+                        "Third Wheel.",
+                        "Mistress",
+                        "Rebound",
+                        "Concubinage",
+                        "Polygamy",
+                        "One is to many",
+                        "50/50 Utak",
+                        "Legal wives kasal sa puso",
+                        "No Marriage involved lahat imbitado sa party",
+                        "Mahal ko sila",
+                        "Lahat sila akin ay akin",
+                        "Matuto mangalahati at mangalunya",
+                        "Lahat loyal sila nag-iistay",
+                        "Iwan, let go pass sina ex sila nalang kaysa ako",
+                        "Kapag selos ayaw wag pilitin kapag tinanggap nya nayung selos hindi kita mahal. Mahal ko sila lahat may consent walang selos both parties.",
+                        "Mahal ko sila nakakasawa yung mahal kita tanga si ex hindi si polygamy warriors marami masaya",
+                        "Proud ako mging kabit sa kanila sa ayaw at sa gusto nya break na tayo ex hayop ka"
+                    ]
+                }
+            ];
+
+            const [activePart, setActivePart] = React.useState(0);
+            const [speaking, setSpeaking] = React.useState(false);
+
+            const speakText = (text) => {
+                if (!'speechSynthesis' in window) return;
+                
+                setSpeaking(true);
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                
+                utterance.onend = () => {
+                    setSpeaking(false);
+                };
+                
+                speechSynthesis.speak(utterance);
+            };
+
+            const handleFlagClick = (flag, index) => {
+                // Add visual effect
+                const flagElement = document.getElementById(`flag-${activePart}-${index}`);
+                flagElement.classList.add('glow-effect');
+                
+                setTimeout(() => {
+                    flagElement.classList.remove('glow-effect');
+                }, 2000);
+                
+                // Speak the text
+                speakText(flag);
+            };
+
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-6xl">
+                    <h1 className="text-3xl font-bold mb-8 text-center">Red Flags vs Green Flags</h1>
+                    
+                    {/* Navigation */}
+                    <div className="flex justify-center mb-8">
+                        {partsData.map((_, index) => (
+                            <button 
+                                key={index} 
+                                onClick={() => setActivePart(index)}
+                                className={`mx-2 px-4 py-2 rounded ${activePart === index ? 'bg-red-500 text-white' : 'bg-gray-200'}`}
+                            >
+                                Part {index + 1}
+                            </button>
+                        ))}
+                    </div>
+                    
+                    {/* Current Part Content */}
+                    <div className="mb-8">
+                        <h2 className="text-2xl font-bold mb-4 part-title">{partsData[activePart].title}</h2>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            {/* Red Flags Column */}
+                            <div>
+                                <h3 className="text-xl font-semibold mb-4 text-red-600">Maling Tao / Red Flags</h3>
+                                <ol className="list-decimal pl-6 space-y-2">
+                                    {partsData[activePart].redFlags.map((flag, index) => (
+                                        <li 
+                                            key={index} 
+                                            id={`flag-${activePart}-${index}`} 
+                                            className="flag-item bg-white p-3 rounded shadow hover:bg-gray-100"
+                                            onClick={() => handleFlagClick(flag, index)}
+                                        >
+                                            {flag}
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                            
+                            {/* Green Flags Column */}
+                            <div>
+                                <h3 className="text-xl font-semibold mb-4 text-green-600">Tamang Tao / Green Flags</h3>
+                                <ol className="list-decimal pl-6 space-y-2">
+                                    {partsData[activePart].greenFlags.map((flag, index) => (
+                                        <li 
+                                            key={index} 
+                                            id={`flag-${activePart}-${index + partsData[activePart].redFlags.length}`} 
+                                            className="flag-item bg-white p-3 rounded shadow hover:bg-gray-100"
+                                            onClick={() => handleFlagClick(flag, index + partsData[activePart].redFlags.length)}
+                                        >
+                                            {flag}
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {/* Speaking Status */}
+                    {speaking && (
+                        <div className="fixed bottom-4 right-4 bg-black text-white p-2 rounded">
+                            Speaking...
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
